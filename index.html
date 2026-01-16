@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>গিভঅ্যাওয়ে</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
+
+.app{
+  width:100%;
+  max-width:380px;
+  padding:25px;
+  border-radius:20px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 40px rgba(0,0,0,0.4);
+  text-align:center;
+  color:#fff;
+}
+
+.title{
+  font-size:24px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  font-size:14px;
+  opacity:0.85;
+  margin-bottom:20px;
+}
+
+/* prize images */
+.prize-images{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.prize{
+  flex:1;
+  background: rgba(255,255,255,0.15);
+  padding:10px;
+  border-radius:14px;
+}
+
+.prize img{
+  width:100%;
+  height:90px;
+  object-fit:contain;
+  margin-bottom:8px;
+}
+
+.prize p{
+  font-size:13px;
+}
+
+.number-box{
+  width:100%;
+  height:130px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:60px;
+  font-weight:800;
+  color:#00ffd5;
+  background: rgba(0,0,0,0.35);
+  border-radius:18px;
+  margin-bottom:25px;
+  box-shadow: inset 0 0 25px rgba(0,255,213,0.3);
+  animation: glow 2s infinite;
+}
+
+@keyframes glow{
+  0%{box-shadow: inset 0 0 15px rgba(0,255,213,0.2);}
+  50%{box-shadow: inset 0 0 35px rgba(0,255,213,0.6);}
+  100%{box-shadow: inset 0 0 15px rgba(0,255,213,0.2);}
+}
+
+button{
+  width:100%;
+  padding:16px;
+  font-size:18px;
+  font-weight:600;
+  border:none;
+  border-radius:15px;
+  background: linear-gradient(135deg,#00ffd5,#00c9a7);
+  color:#000;
+  cursor:pointer;
+}
+
+button:active{
+  transform:scale(0.96);
+}
+
+.note{
+  margin-top:18px;
+  font-size:13px;
+  opacity:0.9;
+}
+.jercy{
+    border-radius: 80px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <div class="title"> গিভঅ্যাওয়ে </div>
+  <div class="subtitle">কমেন্ট করুন এবং জিতে নিন আকর্ষণীয় পুরস্কার</div>
+
+  <!-- Prize Images -->
+  <div class="prize-images">
+    <div class="prize">
+        <b>প্রথম পুরস্কার:</b>
+      <img src="taka.jpg" alt="১০০০ টাকা">
+      <p>🥇 ১০০০ টাকা</p>
+    </div>
+
+    <div class="prize">
+        <b>দ্বিতীয় পুরস্কার:</b>
+      <img class="j" src="gercy.jpg" alt="জার্সি">
+      <p>🥈 একটি জার্সি</p>
+    </div>
+  </div>
+
+  <div class="number-box" id="number">?</div>
+
+  <button onclick="generate()">লাকি নাম্বার বের করুন</button>
+
+  <div class="note">
+    📢 
+    আগামী ২২ তারিখে বিজয়ীদের উপহার প্রদান করা হবে
+  </div>
+</div>
+
+<script>
+function generate(){
+  const box = document.getElementById("number");
+  box.innerText = "🎲";
+  
+  setTimeout(()=>{
+    const num = Math.floor(Math.random() * 1000) + 1;
+    box.innerText = num;
+  },800);
+}
+</script>
+
+</body>
+</html>
